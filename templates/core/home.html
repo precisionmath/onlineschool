@@ -1,14 +1,172 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}{{ school_name }} — Home{% endblock %}
+{% block title %}{{ school_name }} — Online Tuition & Homeschool{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
 
 {% block content %}
+
+<!-- HERO -->
 <section class="hero">
-  <h1>{{ school_name }}</h1>
-  <p>{{ tagline }}</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="{% url 'accounts:register' %}">Get Started</a>
-    <a class="btn btn-secondary" href="{% url 'accounts:login' %}">Login</a>
+  <div class="hero-inner">
+    <span class="eyebrow">Cambridge · Edexcel · IB</span>
+    <h1>Precision tutoring for <span>ambitious learners</span></h1>
+    <p class="lead">
+      Online tuition and homeschool support for Checkpoints, IGCSE, A Level
+      and the IB Diploma — delivered 1:1 or in small groups by qualified
+      teachers who know the exam boards inside out.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'accounts:register' %}">Book a free trial</a>
+      <a class="btn btn-secondary" href="#programmes">Explore programmes</a>
+    </div>
   </div>
 </section>
+
+<!-- TRUST STRIP -->
+<section class="trust-strip">
+  <div>
+    <strong>Trusted by families in 20+ countries</strong>
+    <div class="curriculum-pills">
+      <span class="pill">Cambridge Checkpoint</span>
+      <span class="pill">Edexcel International</span>
+      <span class="pill">IGCSE</span>
+      <span class="pill">A Level</span>
+      <span class="pill">IB Diploma</span>
+      <span class="pill">Homeschool</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="section" id="programmes">
+  <h2 class="section-title">Programmes we teach</h2>
+  <p class="section-sub">
+    Whatever stage your child is at, we have a specialist who teaches it —
+    with lesson plans mapped to the exact syllabus and past-paper technique built in.
+  </p>
+  <div class="grid">
+
+    <article class="card">
+      <span class="badge">Ages 11–14</span>
+      <h3>Cambridge Checkpoint</h3>
+      <p>Foundation skills in Maths, English and Science with regular Checkpoint-style assessments.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">IGCSE</span>
+      <h3>Cambridge &amp; Edexcel IGCSE</h3>
+      <p>Full subject coverage across the sciences, humanities and languages, with past-paper mastery.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">Post-16</span>
+      <h3>A Level</h3>
+      <p>Deep, exam-focused tuition for AS and A2 — including Maths, Physics, Chemistry, Biology and Economics.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">IB</span>
+      <h3>IB Diploma</h3>
+      <p>HL and SL support, Internal Assessment coaching, Extended Essay mentoring and TOK guidance.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">Full-time</span>
+      <h3>Homeschool Programmes</h3>
+      <p>Structured, teacher-led homeschool curricula with flexible timetabling and monthly progress reviews.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">On demand</span>
+      <h3>Exam Prep Intensives</h3>
+      <p>Short, sharp revision blocks in the run-up to mocks and final exams — targeted at grade improvement.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section alt">
+  <h2 class="section-title">Why families choose Precision</h2>
+  <p class="section-sub">Rigorous teaching, personalised to the student — not a one-size-fits-all classroom.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="feature-icon">🎓</div>
+      <h3>Qualified, experienced teachers</h3>
+      <p>Every tutor is a subject specialist with exam-board experience and a proven record of grade improvement.</p>
+    </article>
+
+    <article class="card">
+      <div class="feature-icon">🎯</div>
+      <h3>1:1 or small group</h3>
+      <p>Choose private tuition for maximum focus, or small groups of 3–5 for collaborative learning at a lower rate.</p>
+    </article>
+
+    <article class="card">
+      <div class="feature-icon">🗓️</div>
+      <h3>Flexible scheduling</h3>
+      <p>Lessons across time zones — ideal for international families, expats and full-time homeschoolers.</p>
+    </article>
+
+    <article class="card">
+      <div class="feature-icon">📈</div>
+      <h3>Progress you can see</h3>
+      <p>Monthly reports, parent dashboards and past-paper tracking so you always know where your child stands.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <h2 class="section-title">How it works</h2>
+  <p class="section-sub">Getting started takes about 10 minutes.</p>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Book a free trial</h3>
+      <p>Tell us the curriculum, subject and target grade. We'll match you with the right teacher.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Meet your teacher</h3>
+      <p>A free 30-minute lesson to check the fit, review the syllabus and agree on goals.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Start learning</h3>
+      <p>Weekly lessons, homework and progress reports — all managed from your parent dashboard.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section alt">
+  <h2 class="section-title">What parents say</h2>
+  <div class="testimonial">
+    <p>
+      “Our daughter went from a predicted 5 to a grade 8 in IGCSE Maths in
+      two terms. The teaching is rigorous but genuinely kind — she actually
+      looks forward to her lessons now.”
+    </p>
+    <footer>— Parent of an IGCSE student, Dubai</footer>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-band">
+  <h2>Ready to see the difference?</h2>
+  <p>Book a free trial lesson today — no commitment, no card required.</p>
+  <a class="btn btn-primary" href="{% url 'accounts:register' %}">Book your free trial</a>
+</section>
+
 {% endblock %}

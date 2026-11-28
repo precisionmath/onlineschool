@@ -39,3 +39,11 @@ main.container { padding: 2rem 1rem; min-height: 70vh; }
 
 .footer { background: #111827; color: #9ca3af; padding: 1.25rem 0; margin-top: 3rem; text-align: center; font-size: 0.9rem; }
 .muted { color: #6b7280; font-size: 0.9rem; }
+
+.nav-cta {
+  background: #2563eb;
+  color: #fff !important;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+}
+.nav-cta:hover { background: #1d4ed8; }
