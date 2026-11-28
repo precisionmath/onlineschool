@@ -1,10 +1,56 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}About — Precision Online School{% endblock %}
 
 {% block content %}
-<section>
-  <h1>About Us</h1>
-  <p>Precision Online School delivers focused, high-quality education to students everywhere.</p>
+
+<section class="inner-hero">
+  <span class="eyebrow">About us</span>
+  <h1>Precision tutoring, built around the student</h1>
+  <p>
+    We are a small team of qualified teachers offering online tuition and
+    homeschool support across the Cambridge, Edexcel and IB pathways.
+  </p>
 </section>
+
+<section class="about-intro">
+  <h2>Why we exist</h2>
+  <p>
+    Every year, thousands of capable students underperform in exams not because
+    they lack ability, but because the classroom never had time to explain the
+    one thing that was blocking them. We built Precision to fix that — one
+    student, one subject, one exam board at a time.
+  </p>
+  <p>
+    Our teachers are subject specialists who have taught the syllabus they
+    tutor, marked the papers, and know exactly where students lose marks. Each
+    lesson is mapped to the exam board specification, and progress is reviewed
+    against real past-paper performance, not guesswork.
+  </p>
+</section>
+
+<section class="about-values">
+  <div class="card">
+    <div class="feature-icon">🎓</div>
+    <h3>Qualified teachers only</h3>
+    <p>Every tutor holds a teaching qualification and has classroom experience with the exam board they tutor.</p>
+  </div>
+  <div class="card">
+    <div class="feature-icon">🎯</div>
+    <h3>Exam-focused by design</h3>
+    <p>Lesson plans are built backwards from the specification and the marking scheme — not from a textbook chapter.</p>
+  </div>
+  <div class="card">
+    <div class="feature-icon">🌍</div>
+    <h3>Truly international</h3>
+    <p>Families across time zones use us to support students studying Cambridge, Edexcel or IB internationally.</p>
+  </div>
+  <div class="card">
+    <div class="feature-icon">📈</div>
+    <h3>Progress you can measure</h3>
+    <p>Monthly reports show what has been covered, what has improved, and what still needs work — with past-paper evidence.</p>
+  </div>
+</section>
+
 {% endblock %}

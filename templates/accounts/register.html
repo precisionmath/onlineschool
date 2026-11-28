@@ -3,22 +3,27 @@
 {% block title %}Register — Precision Online School{% endblock %}
 
 {% block content %}
-<section class="auth-card">
-  <h1>Create an account</h1>
-  <form method="post" novalidate>
-    {% csrf_token %}
-    {% if form.non_field_errors %}
-      <div class="form-error">{{ form.non_field_errors }}</div>
-    {% endif %}
-    {% for field in form %}
-      <div class="form-group">
-        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field }}
-        {% if field.errors %}<div class="form-error">{{ field.errors }}</div>{% endif %}
-      </div>
-    {% endfor %}
-    <button class="btn btn-primary" type="submit">Register</button>
-  </form>
-  <p class="muted">Already have an account? <a href="{% url 'accounts:login' %}">Login</a></p>
+
+<section class="auth-page">
+  <div class="auth-card">
+    <h1>Create your account</h1>
+    <p class="auth-sub">Set up a parent or student account to get started.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-error" style="margin-bottom:1rem;">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="form-error">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary" type="submit">Register</button>
+    </form>
+    <p class="muted">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+  </div>
 </section>
+
 {% endblock %}
