@@ -1,11 +1,11 @@
 from django.urls import path
-from . import views
+from .views import RoleBasedLoginView, logout_view, register_view, dashboard
 
 app_name = "accounts"
 
 urlpatterns = [
-    path("login/", views.login_view, name="login"),
-    path("logout/", views.logout_view, name="logout"),
-    path("register/", views.register_view, name="register"),
-    path("dashboard/", views.dashboard, name="dashboard"),
+    path("login/", RoleBasedLoginView.as_view(), name="login"),
+    path("logout/", logout_view, name="logout"),
+    path("register/", register_view, name="register"),
+    path("dashboard/", dashboard, name="dashboard"),
 ]

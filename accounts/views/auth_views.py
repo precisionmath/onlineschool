@@ -1,18 +1,23 @@
 from django.contrib.auth import login, logout
+from django.contrib.auth.views import LoginView
 from django.shortcuts import render, redirect
+from django.urls import reverse
 from ..forms import LoginForm, RegisterForm
 
 
-def login_view(request):
-    if request.user.is_authenticated:
-        return redirect("accounts:dashboard")
+class RoleBasedLoginView(LoginView):
+    template_name = "accounts/login.html"
+    redirect_authenticated_user = True
 
-    form = LoginForm(request.POST or None)
-    if request.method == "POST" and form.is_valid():
-        login(request, form.cleaned_data["user"])
-        return redirect("accounts:dashboard")
-
-    return render(request, "accounts/login.html", {"form": form})
+    def get_success_url(self):
+        user = self.request.user
+        if user.role == "student":
+            return reverse("accounts:dashboard")
+        elif user.role == "teacher":
+            return reverse("accounts:dashboard")
+        elif user.role == "parent":
+            return reverse("accounts:dashboard")
+        return reverse("accounts:dashboard")
 
 
 def logout_view(request):
