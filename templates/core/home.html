@@ -3,15 +3,30 @@
 
 {% block title %}{{ school_name }} — Online Tuition & Homeschool{% endblock %}
 
+{% block body_class %}page-home{% endblock %}
+{% block main_class %}{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/home.css' %}">
 {% endblock %}
-
 {% block content %}
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner">
+<!-- HERO (full-bleed, video background) -->
+<section class="hero hero-video full-bleed">
+  <video
+    class="hero-video-bg"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="{% static 'videos/hero-poster.jpg' %}"
+  >
+    <source src="{% static 'videos/hero.mp4' %}" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+
+  <div class="hero-content">
     <span class="eyebrow">Cambridge · Edexcel · IB</span>
     <h1>Precision tutoring for <span>ambitious learners</span></h1>
     <p class="lead">
@@ -26,17 +41,40 @@
   </div>
 </section>
 
-<!-- TRUST STRIP -->
-<section class="trust-strip">
-  <div>
-    <strong>Trusted by families in 20+ countries</strong>
-    <div class="curriculum-pills">
-      <span class="pill">Cambridge Checkpoint</span>
-      <span class="pill">Edexcel International</span>
-      <span class="pill">IGCSE</span>
-      <span class="pill">A Level</span>
-      <span class="pill">IB Diploma</span>
-      <span class="pill">Homeschool</span>
+<!-- PROFILE STRIP -->
+<section class="profile-strip full-bleed">
+  <div class="profile-strip-inner">
+    <div class="profile-item">
+      <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18"/>
+        <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>
+      </svg>
+      <span>Online worldwide</span>
+    </div>
+    <div class="profile-item">
+      <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="8" r="3.25"/>
+        <path d="M2.75 19c.55-3.2 3.1-5.25 6.25-5.25S14.7 15.8 15.25 19"/>
+        <circle cx="17" cy="8.5" r="2.5"/>
+        <path d="M15.5 13.4c2.4.2 4.3 1.9 4.75 4.4"/>
+      </svg>
+      <span>1:1 or small groups</span>
+    </div>
+    <div class="profile-item">
+      <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5v-13z"/>
+        <path d="M20 5.5C20 4.7 19.3 4 18.5 4H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/>
+      </svg>
+      <span>Cambridge · Edexcel · IB</span>
+    </div>
+    <div class="profile-item">
+      <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>Exam-focused tuition</span>
     </div>
   </div>
 </section>
@@ -163,7 +201,7 @@
 </section>
 
 <!-- FINAL CTA -->
-<section class="cta-band">
+<section class="cta-band full-bleed">
   <h2>Ready to see the difference?</h2>
   <p>Book a free trial lesson today — no commitment, no card required.</p>
   <a class="btn btn-primary" href="{% url 'accounts:register' %}">Book your free trial</a>
