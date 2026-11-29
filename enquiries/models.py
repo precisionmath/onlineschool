@@ -58,3 +58,12 @@ class TrialEnquiry(models.Model):
 
     def __str__(self):
         return f"{self.parent_name} — {self.get_curriculum_display()}"
+
+    handled_by = models.ForeignKey(
+    "accounts.User",
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="enquiries_handled",
+    limit_choices_to={"role": "teacher"},
+)

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="inner-hero">
+  <span class="eyebrow">{% block dash_eyebrow %}Dashboard{% endblock %}</span>
+  <h1>{% block dash_title %}Welcome{% endblock %}</h1>
+  <p>{% block dash_sub %}{% endblock %}</p>
+</section>
+
+<section class="dashboard-wrap">
+  {% block dash_content %}{% endblock %}
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "accounts/dashboard_base.html" %}
+
+{% block title %}Admin dashboard — Precision{% endblock %}
+{% block dash_eyebrow %}Admin{% endblock %}
+{% block dash_title %}Platform overview{% endblock %}
+{% block dash_sub %}Snapshot of activity across the site.{% endblock %}
+
+{% block dash_content %}
+<div class="dash-grid">
+  <article class="card">
+    <h3>{{ total_enquiries }}</h3>
+    <p class="muted">Total enquiries</p>
+  </article>
+  <article class="card">
+    <h3>{{ uncontacted }}</h3>
+    <p class="muted">Awaiting response</p>
+  </article>
+  <article class="card">
+    <h3>{{ total_children }}</h3>
+    <p class="muted">Children enrolled</p>
+  </article>
+  <article class="card">
+    <h3>{{ total_lessons }}</h3>
+    <p class="muted">Lessons on record</p>
+  </article>
+</div>
+{% endblock %}

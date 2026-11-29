@@ -1,0 +1,58 @@
+{% extends "accounts/dashboard_base.html" %}
+
+{% block title %}Teacher dashboard — Precision{% endblock %}
+{% block dash_eyebrow %}Teacher dashboard{% endblock %}
+{% block dash_title %}Hello, {{ user.first_name|default:user.username }}{% endblock %}
+{% block dash_sub %}Your schedule and enquiries awaiting response.{% endblock %}
+
+{% block dash_content %}
+
+<div class="dash-section">
+  <h2>Your next lessons</h2>
+  {% if upcoming_lessons %}
+    <ul class="dash-list">
+      {% for lesson in upcoming_lessons %}
+        <li>
+          <strong>{{ lesson.subject }}</strong> with {{ lesson.student }}
+          — {{ lesson.start_time|date:"D j M, H:i" }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No lessons scheduled.</p>
+  {% endif %}
+</div>
+
+<div class="dash-section">
+  <h2>Your enquiries</h2>
+  {% if enquiries %}
+    <ul class="dash-list">
+      {% for enquiry in enquiries %}
+        <li>
+          <strong>{{ enquiry.parent_name }}</strong> — {{ enquiry.get_curriculum_display }}
+          <span class="muted">({{ enquiry.subjects }})</span>
+          · {{ enquiry.created_at|date:"j M" }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No enquiries assigned to you.</p>
+  {% endif %}
+</div>
+
+{% if unclaimed_enquiries %}
+  <div class="dash-section">
+    <h2>Unclaimed enquiries</h2>
+    <ul class="dash-list">
+      {% for enquiry in unclaimed_enquiries %}
+        <li>
+          <strong>{{ enquiry.parent_name }}</strong> — {{ enquiry.get_curriculum_display }}
+          <span class="muted">({{ enquiry.subjects }})</span>
+          · {{ enquiry.created_at|date:"j M" }}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% endblock %}

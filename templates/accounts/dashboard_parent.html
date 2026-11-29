@@ -1,0 +1,61 @@
+{% extends "accounts/dashboard_base.html" %}
+
+{% block title %}Parent dashboard — Precision{% endblock %}
+{% block dash_eyebrow %}Parent dashboard{% endblock %}
+{% block dash_title %}Hello, {{ user.first_name|default:user.username }}{% endblock %}
+{% block dash_sub %}An overview of your children, upcoming lessons and reports.{% endblock %}
+
+{% block dash_content %}
+
+<div class="dash-section">
+  <h2>Your children</h2>
+  {% if children %}
+    <div class="dash-grid">
+      {% for child in children %}
+        <article class="card">
+          <h3>{{ child }}</h3>
+          <p><strong>{{ child.year_group }}</strong> · {{ child.curriculum }}</p>
+          {% if child.subjects %}<p class="muted">Subjects: {{ child.subjects }}</p>{% endif %}
+          <p class="muted">Lessons booked: {{ child.lessons.count }} · Reports: {{ child.reports.count }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No children added yet. Contact us to enrol.</p>
+  {% endif %}
+</div>
+
+<div class="dash-section">
+  <h2>Upcoming lessons</h2>
+  {% if upcoming_lessons %}
+    <ul class="dash-list">
+      {% for lesson in upcoming_lessons %}
+        <li>
+          <strong>{{ lesson.subject }}</strong> with {{ lesson.teacher.get_full_name|default:lesson.teacher.username|default:"TBC" }}
+          — {{ lesson.start_time|date:"D j M, H:i" }}
+          ({{ lesson.student }})
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No upcoming lessons scheduled.</p>
+  {% endif %}
+</div>
+
+<div class="dash-section">
+  <h2>Recent reports</h2>
+  {% if recent_reports %}
+    <ul class="dash-list">
+      {% for report in recent_reports %}
+        <li>
+          <strong>{{ report.child }}</strong> — {{ report.subject }} ({{ report.term }})
+          {% if report.grade %}· Grade {{ report.grade }}{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No reports yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -272,3 +272,73 @@ main.container { padding: 2rem 1rem; min-height: 70vh; }
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
+/* ---------- Dashboard shared layout ---------- */
+.dashboard-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1rem 4rem;
+}
+.dash-section { margin-bottom: 3rem; }
+.dash-section h2 {
+  font-size: 1.35rem;
+  color: #1c1917;
+  margin: 0 0 1rem;
+  font-weight: 800;
+}
+.dash-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.dash-grid .card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  border: 1px solid #f5ede4;
+}
+.dash-grid .card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  color: #ea580c;
+  font-weight: 800;
+}
+.dash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dash-list li {
+  background: #fff;
+  border: 1px solid #f5ede4;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  color: #292524;
+}
+.timetable {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.timetable-row {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid #f5ede4;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+.timetable-when strong { display: block; color: #1c1917; }
+.timetable-when span { color: #78716c; font-size: 0.9rem; }
+.timetable-what strong { display: block; color: #1c1917; }
+.timetable-what .muted { font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .timetable-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .timetable-cta { margin-top: 0.5rem; }
+}

@@ -1,0 +1,39 @@
+{% extends "accounts/dashboard_base.html" %}
+
+{% block title %}My timetable — Precision{% endblock %}
+{% block dash_eyebrow %}Student dashboard{% endblock %}
+{% block dash_title %}Hi, {{ user.first_name|default:user.username }}{% endblock %}
+{% block dash_sub %}Your upcoming lessons and Zoom links.{% endblock %}
+
+{% block dash_content %}
+
+<div class="dash-section">
+  <h2>Your timetable</h2>
+  {% if upcoming_lessons %}
+    <div class="timetable">
+      {% for lesson in upcoming_lessons %}
+        <div class="timetable-row">
+          <div class="timetable-when">
+            <strong>{{ lesson.start_time|date:"D j M" }}</strong>
+            <span>{{ lesson.start_time|date:"H:i" }}</span>
+          </div>
+          <div class="timetable-what">
+            <strong>{{ lesson.subject }}</strong>
+            <span class="muted">with {{ lesson.teacher.get_full_name|default:lesson.teacher.username|default:"TBC" }}</span>
+          </div>
+          <div class="timetable-cta">
+            {% if lesson.zoom_link %}
+              <a class="btn btn-primary" href="{{ lesson.zoom_link }}" target="_blank" rel="noopener">Join Zoom</a>
+            {% else %}
+              <span class="muted">Link pending</span>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No lessons scheduled yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
