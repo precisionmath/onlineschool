@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Book a free trial — Precision Online School{% endblock %}
+
+{% block content %}
+
+<section class="inner-hero">
+  <span class="eyebrow">Free trial</span>
+  <h1>Book a free trial lesson</h1>
+  <p>
+    Tell us a little about the student and what you're looking for.
+    We'll match you with the right teacher and reply within 24 hours.
+  </p>
+</section>
+
+<section class="auth-page">
+  <div class="auth-card" style="max-width: 640px;">
+    <h1>Your details</h1>
+    <p class="auth-sub">Everything marked with a * is required.</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-error" style="margin-bottom:1rem;">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="{{ form.parent_name.id_for_label }}">Your name *</label>
+        {{ form.parent_name }}
+        {% if form.parent_name.errors %}<div class="form-error">{{ form.parent_name.errors }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.email.id_for_label }}">Email *</label>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="form-error">{{ form.email.errors }}</div>{% endif %}
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="form-group">
+          <label for="{{ form.phone.id_for_label }}">Phone</label>
+          {{ form.phone }}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.country.id_for_label }}">Country</label>
+          {{ form.country }}
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="form-group">
+          <label for="{{ form.student_name.id_for_label }}">Student name</label>
+          {{ form.student_name }}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.student_year.id_for_label }}">Year / level</label>
+          {{ form.student_year }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.curriculum.id_for_label }}">Curriculum *</label>
+        {{ form.curriculum }}
+        {% if form.curriculum.errors %}<div class="form-error">{{ form.curriculum.errors }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.subjects.id_for_label }}">Subjects *</label>
+        {{ form.subjects }}
+        {% if form.subjects.errors %}<div class="form-error">{{ form.subjects.errors }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.preferred_format.id_for_label }}">Preferred format</label>
+        {{ form.preferred_format }}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.message.id_for_label }}">Anything else?</label>
+        {{ form.message }}
+      </div>
+
+      <button class="btn btn-primary" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

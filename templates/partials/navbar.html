@@ -9,7 +9,7 @@
         <li><a href="{% url 'accounts:logout' %}">Logout</a></li>
       {% else %}
         <li><a href="{% url 'accounts:login' %}">Login</a></li>
-        <li><a class="nav-cta" href="{% url 'accounts:register' %}">Free trial</a></li>
+        <li><a class="nav-cta" href="{% url 'enquiries:book_trial' %}">Free trial</a></li>
       {% endif %}
     </ul>
   </div>
