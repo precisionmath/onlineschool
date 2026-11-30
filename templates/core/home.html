@@ -7,11 +7,12 @@
 {% block main_class %}{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/home.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/home.css' %}?v=2">
 {% endblock %}
+
 {% block content %}
 
-<!-- HERO (full-bleed, video background) -->
+<!-- HERO -->
 <section class="hero hero-video full-bleed">
   <video
     class="hero-video-bg"
@@ -37,6 +38,28 @@
     <div class="hero-actions">
       <a class="btn btn-primary" href="{% url 'enquiries:book_trial' %}">Book a free consultation</a>
       <a class="btn btn-secondary" href="#programmes">Explore programmes</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST NUMBERS -->
+<section class="trust-stats full-bleed">
+  <div class="trust-stats-inner">
+    <div class="trust-stat">
+      <span class="trust-stat-num">2</span>
+      <span class="trust-stat-label">grades average improvement</span>
+    </div>
+    <div class="trust-stat">
+      <span class="trust-stat-num">10+</span>
+      <span class="trust-stat-label">years of classroom experience</span>
+    </div>
+    <div class="trust-stat">
+      <span class="trust-stat-num">5</span>
+      <span class="trust-stat-label">degree-qualified teachers</span>
+    </div>
+    <div class="trust-stat">
+      <span class="trust-stat-num">6</span>
+      <span class="trust-stat-label">exam boards and curricula</span>
     </div>
   </div>
 </section>
@@ -136,7 +159,7 @@
     <article class="card">
       <div class="feature-icon">🎓</div>
       <h3>Qualified, experienced teachers</h3>
-      <p>Every tutor is a subject specialist with exam-board experience and a proven record of grade improvement.</p>
+      <p>Every tutor holds a teaching qualification and has classroom experience with the exam board they teach.</p>
     </article>
 
     <article class="card">
@@ -160,35 +183,71 @@
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
+<!-- OUTCOMES -->
 <section class="section">
+  <h2 class="section-title">Where our teaching takes students</h2>
+  <p class="section-sub">
+    Our students improve by an average of two grades. Here's what that opens up.
+  </p>
+  <div class="outcomes-grid">
+    <div class="outcome-card">
+      <div class="outcome-metric">7–9</div>
+      <h3>IGCSE grades</h3>
+      <p>Students we coach move from mid-band grades into the 7–9 range at IGCSE — the band that opens A Level choices.</p>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-metric">A*–A</div>
+      <h3>A Level results</h3>
+      <p>Targeted coaching on the marking scheme turns Bs into As, and As into A*s, across the sciences and humanities.</p>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-metric">38+</div>
+      <h3>IB Diploma points</h3>
+      <p>HL and SL support plus IA and Extended Essay coaching aimed at the 38–45 band for competitive universities.</p>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-metric">Russell Group</div>
+      <h3>University offers</h3>
+      <p>Our students target and win places at Russell Group and top international universities in the UK, EU and beyond.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section alt">
   <h2 class="section-title">How it works</h2>
-  <p class="section-sub">Getting started takes about 10 minutes.</p>
+  <p class="section-sub">Four steps from first conversation to first lesson — with a specialist beside you at each.</p>
   <div class="steps">
 
     <div class="step">
       <div class="step-num">1</div>
       <h3>Book a free consultation</h3>
-      <p>Tell us the curriculum, subject and target grade. We'll match you with the right teacher.</p>
+      <p>A 30-minute call about your child's goals, strengths and where they currently stand. No card, no commitment.</p>
     </div>
 
     <div class="step">
       <div class="step-num">2</div>
-      <h3>Meet your teacher</h3>
-      <p>A free 30-minute lesson to check the fit, review the syllabus and agree on goals.</p>
+      <h3>We build a plan</h3>
+      <p>Subject, level, exam board, target grade and a weekly schedule — all agreed before the first lesson.</p>
     </div>
 
     <div class="step">
       <div class="step-num">3</div>
+      <h3>Meet your teacher</h3>
+      <p>A free first lesson to check the fit. If it's not right, we'll rematch you with another specialist.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
       <h3>Start learning</h3>
-      <p>Weekly lessons, homework and progress reports — all managed from your parent dashboard.</p>
+      <p>Weekly lessons, homework, past-paper practice and monthly reports — all visible in your parent dashboard.</p>
     </div>
 
   </div>
 </section>
 
 <!-- TESTIMONIAL -->
-<section class="section alt">
+<section class="section">
   <h2 class="section-title">What parents say</h2>
   <div class="testimonial">
     <p>
@@ -205,6 +264,12 @@
   <h2>Ready to talk to an education advisor?</h2>
   <p>A free 30-minute consultation — no card, no commitment. We listen, then advise.</p>
   <a class="btn btn-primary" href="{% url 'enquiries:book_trial' %}">Book your consultation</a>
+  <div class="reassurance-strip">
+    <span>✓ No entrance exams</span>
+    <span>✓ First lesson always free</span>
+    <span>✓ Rematch if not the right fit</span>
+    <span>✓ Cancel anytime</span>
+  </div>
 </section>
 
 {% endblock %}

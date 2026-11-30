@@ -266,3 +266,100 @@
   color: #fff;
 }
 .cta-band .btn-primary:hover { background: #292524; }
+/* ---------- Trust stats ---------- */
+.trust-stats {
+  background: #1c1917;
+  color: #fff;
+  padding: 2.5rem 1rem;
+}
+.trust-stats-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+.trust-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.trust-stat-num {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  color: #fdba74;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.trust-stat-label {
+  font-size: 0.85rem;
+  color: #d6d3d1;
+  line-height: 1.35;
+  max-width: 20ch;
+}
+@media (max-width: 860px) {
+  .trust-stats-inner { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+}
+@media (max-width: 520px) {
+  .trust-stats-inner { grid-template-columns: 1fr; row-gap: 1.75rem; }
+  .trust-stat-label { max-width: none; }
+}
+
+/* ---------- Outcomes grid ---------- */
+.outcomes-grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.outcome-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  border: 1px solid #f5ede4;
+  text-align: center;
+}
+.outcome-metric {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: #ea580c;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.outcome-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: #1c1917;
+}
+.outcome-card p {
+  margin: 0;
+  color: #57534e;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* ---------- Reassurance strip under final CTA ---------- */
+.reassurance-strip {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  font-size: 0.9rem;
+  color: #ffedd5;
+}
+.reassurance-strip span {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .reassurance-strip {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+}
