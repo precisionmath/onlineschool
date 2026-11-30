@@ -1,6 +1,16 @@
+{% load static %}
+
 <nav class="navbar">
   <div class="container nav-inner">
-    <a class="brand" href="{% url 'core:home' %}">Precision Online School</a>
+    <a class="brand" href="{% url 'core:home' %}" aria-label="Precision Online School — home">
+      <img
+        src="{% static 'img/logo.png' %}"
+        alt="Precision Online School"
+        class="brand-logo"
+        width="220"
+        height="48"
+      >
+    </a>
     <ul class="nav-links">
       <li><a href="{% url 'core:home' %}">Home</a></li>
       <li><a href="{% url 'core:about' %}">About</a></li>
@@ -9,7 +19,7 @@
         <li><a href="{% url 'accounts:logout' %}">Logout</a></li>
       {% else %}
         <li><a href="{% url 'accounts:login' %}">Login</a></li>
-        <li><a class="nav-cta" href="{% url 'enquiries:book_trial' %}">Free trial</a></li>
+        <li><a class="nav-cta" href="{% url 'enquiries:book_trial' %}">Book a consultation</a></li>
       {% endif %}
     </ul>
   </div>

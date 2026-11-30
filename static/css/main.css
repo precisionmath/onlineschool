@@ -342,3 +342,17 @@ main.container { padding: 2rem 1rem; min-height: 70vh; }
   }
   .timetable-cta { margin-top: 0.5rem; }
 }
+
+/* ---------- Brand logo ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.brand-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  /* If the logo is dark-on-transparent, invert it for the dark navbar */
+  /* filter: brightness(0) invert(1); */
+}
