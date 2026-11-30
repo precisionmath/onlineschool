@@ -1,0 +1,20 @@
+<div class="utility-bar">
+  <div class="container utility-inner">
+    <div class="utility-left">
+      <a href="mailto:hello@precisiononlineschool.com">hello@precisiononlineschool.com</a>
+      <span class="utility-sep">·</span>
+      <a href="tel:+254700000000">+254 700 000 000</a>
+    </div>
+    <div class="utility-right">
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
+        <span class="utility-sep">·</span>
+        <a href="{% url 'accounts:logout' %}">Log out</a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Log in</a>
+        <span class="utility-sep">·</span>
+        <a href="{% url 'accounts:register' %}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
