@@ -7,7 +7,7 @@
 {% block main_class %}{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/home.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/home.css' %}?v=5">
 {% endblock %}
 
 {% block content %}
@@ -28,12 +28,12 @@
   <div class="hero-video-overlay"></div>
 
   <div class="hero-content">
-    <span class="eyebrow">Cambridge · Edexcel · IB</span>
+    <span class="eyebrow">Cambridge · Edexcel · IB · US K-12</span>
     <h1>Precision tutoring for <span>ambitious learners</span></h1>
     <p class="lead">
-      Online tuition and homeschool support for Checkpoints, IGCSE, A Level
-      and the IB Diploma — delivered 1:1 or in small groups by qualified
-      teachers who know the exam boards inside out.
+      Online tuition and homeschool support for Checkpoints, IGCSE, A Level,
+      the IB Diploma and American K-12 — delivered 1:1 or in small groups by
+      qualified teachers who know the exam boards inside out.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{% url 'enquiries:book_trial' %}">Book a free consultation</a>
@@ -58,8 +58,8 @@
       <span class="trust-stat-label">degree-qualified teachers</span>
     </div>
     <div class="trust-stat">
-      <span class="trust-stat-num">6</span>
-      <span class="trust-stat-label">exam boards and curricula</span>
+      <span class="trust-stat-num">7</span>
+      <span class="trust-stat-label">curricula covered</span>
     </div>
   </div>
 </section>
@@ -89,7 +89,7 @@
         <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5v-13z"/>
         <path d="M20 5.5C20 4.7 19.3 4 18.5 4H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/>
       </svg>
-      <span>Cambridge · Edexcel · IB</span>
+      <span>Cambridge · Edexcel · IB · US K-12</span>
     </div>
     <div class="profile-item">
       <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -147,6 +147,12 @@
       <p>Short, sharp revision blocks in the run-up to mocks and final exams — targeted at grade improvement.</p>
     </article>
 
+    <article class="card">
+      <span class="badge">US K-12</span>
+      <h3>American K-12</h3>
+      <p>US curriculum support from elementary through high school — including AP courses and SAT preparation.</p>
+    </article>
+
   </div>
 </section>
 
@@ -201,20 +207,58 @@
       <p>Targeted coaching on the marking scheme turns Bs into As, and As into A*s, across the sciences and humanities.</p>
     </div>
     <div class="outcome-card">
-      <div class="outcome-metric">38+</div>
+      <div class="outcome-metric">35+</div>
       <h3>IB Diploma points</h3>
-      <p>HL and SL support plus IA and Extended Essay coaching aimed at the 38–45 band for competitive universities.</p>
+      <p>HL and SL support plus IA and Extended Essay coaching aimed at the 35–45 band for competitive universities.</p>
     </div>
     <div class="outcome-card">
-      <div class="outcome-metric">Russell Group</div>
+      <div class="outcome-metric">Top universities</div>
       <h3>University offers</h3>
-      <p>Our students target and win places at Russell Group and top international universities in the UK, EU and beyond.</p>
+      <p>Our students target and win places at leading universities in the UK, Europe and internationally — with the grades to match.</p>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
+<!-- TEACHERS -->
 <section class="section alt">
+  <h2 class="section-title">Meet your teachers</h2>
+  <p class="section-sub">
+    Small team, qualified specialists. Every tutor holds a degree and teaches
+    the exam board they know best.
+  </p>
+  <div class="teachers-grid">
+
+    <article class="teacher-card">
+      <div class="teacher-avatar">MA</div>
+      <h3>Museti Amos</h3>
+      <p class="teacher-credentials">BSc Mathematics (First Class) · MSc Mathematics</p>
+      <p class="teacher-bio">
+        Specialist in A Level and IB Mathematics, with a focus on exam technique,
+        calculus and the transition from IGCSE into post-16 study.
+      </p>
+    </article>
+
+    <article class="teacher-card">
+      <div class="teacher-avatar">W</div>
+      <h3>Wafula</h3>
+      <p class="teacher-credentials">BEd · MA International Relations</p>
+      <p class="teacher-bio">
+        Teaches humanities and social sciences across the IGCSE, A Level and IB
+        pathways, with a particular strength in extended writing and essay
+        structure.
+      </p>
+    </article>
+
+  </div>
+  <p class="teachers-note">
+    We have five specialist teachers across the team, covering Maths, the sciences,
+    English and the humanities. If you need a subject that isn't listed, ask — we
+    can usually bring the right teacher on board within a short period.
+  </p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
   <h2 class="section-title">How it works</h2>
   <p class="section-sub">Four steps from first conversation to first lesson — with a specialist beside you at each.</p>
   <div class="steps">
@@ -243,19 +287,6 @@
       <p>Weekly lessons, homework, past-paper practice and monthly reports — all visible in your parent dashboard.</p>
     </div>
 
-  </div>
-</section>
-
-<!-- TESTIMONIAL -->
-<section class="section">
-  <h2 class="section-title">What parents say</h2>
-  <div class="testimonial">
-    <p>
-      “Our daughter went from a predicted 5 to a grade 8 in IGCSE Maths in
-      two terms. The teaching is rigorous but genuinely kind — she actually
-      looks forward to her lessons now.”
-    </p>
-    <footer>— Parent of an IGCSE student, Dubai</footer>
   </div>
 </section>
 

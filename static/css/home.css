@@ -363,3 +363,161 @@
     font-size: 0.85rem;
   }
 }
+
+/* ---------- Trust stats ---------- */
+.trust-stats {
+  background: #1c1917;
+  color: #fff;
+  padding: 2.5rem 1rem;
+}
+.trust-stats-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+.trust-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.trust-stat-num {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  color: #fdba74;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.trust-stat-label {
+  font-size: 0.85rem;
+  color: #d6d3d1;
+  line-height: 1.35;
+  max-width: 20ch;
+}
+@media (max-width: 860px) {
+  .trust-stats-inner { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+}
+@media (max-width: 520px) {
+  .trust-stats-inner { grid-template-columns: 1fr; row-gap: 1.75rem; }
+  .trust-stat-label { max-width: none; }
+}
+
+/* ---------- Outcomes grid ---------- */
+.outcomes-grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.outcome-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  border: 1px solid #f5ede4;
+  text-align: center;
+}
+.outcome-metric {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: #ea580c;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.outcome-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: #1c1917;
+}
+.outcome-card p {
+  margin: 0;
+  color: #57534e;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* ---------- Teachers ---------- */
+.teachers-grid {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.teacher-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  border: 1px solid #f5ede4;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.teacher-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(124,45,18,0.08);
+}
+.teacher-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1rem;
+  letter-spacing: 0.02em;
+}
+.teacher-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  color: #1c1917;
+  font-weight: 700;
+}
+.teacher-credentials {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+  color: #9a3412;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.teacher-bio {
+  margin: 0;
+  color: #57534e;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.teachers-note {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  color: #78716c;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  padding: 0 1rem;
+}
+
+/* ---------- Reassurance strip ---------- */
+.reassurance-strip {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  font-size: 0.9rem;
+  color: #ffedd5;
+}
+.reassurance-strip span { white-space: nowrap; }
+@media (max-width: 520px) {
+  .reassurance-strip {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+}
