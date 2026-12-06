@@ -633,3 +633,110 @@
     line-height: 1.5;
   }
 }
+
+/* Mobile: centre hero action buttons */
+@media (max-width: 760px) {
+  .hero-actions {
+    justify-content: center;
+    text-align: center;
+  }
+  .hero-actions .btn {
+    text-align: center;
+  }
+}
+
+/* ---------- Mobile polish (max-width: 760px) ---------- */
+@media (max-width: 760px) {
+  /* Section padding — give mobile more breathing room at top/bottom */
+  .section {
+    padding: 3rem 1rem;
+  }
+  .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .section-sub {
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Trust stats — 2x2 grid even on small phones is more compact than 1 column */
+  .trust-stats {
+    padding: 2rem 1rem;
+  }
+  .trust-stats-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
+  }
+  .trust-stat-num {
+    font-size: 1.75rem;
+  }
+  .trust-stat-label {
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+
+  /* Profile strip — tighter padding */
+  .profile-strip {
+    padding: 1.5rem 1rem;
+  }
+  .profile-strip-inner {
+    gap: 1rem;
+  }
+  .profile-item {
+    font-size: 0.9rem;
+  }
+  .profile-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Why-us and outcomes cards — disable hover lift on touch */
+  .grid .card:hover,
+  .outcomes-grid .outcome-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: #f5ede4;
+  }
+
+  /* Teacher cards — tighter */
+  .teacher-card {
+    padding: 1.5rem 1.25rem;
+  }
+  .teacher-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.15rem;
+  }
+
+  /* FAQ — comfortable mobile sizing */
+  .faq-item summary {
+    font-size: 0.97rem;
+    padding: 1rem 2rem 1rem 0;
+  }
+  .faq-answer {
+    padding: 0 1.5rem 1rem 0;
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+
+  /* CTA band — tighter padding */
+  .cta-band {
+    padding: 3rem 1.25rem;
+  }
+  .cta-band h2 {
+    font-size: 1.4rem;
+  }
+  .cta-band p {
+    font-size: 0.95rem;
+  }
+
+  /* Reassurance strip — stack cleanly */
+  .reassurance-strip {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    margin-top: 1.5rem;
+  }
+}
