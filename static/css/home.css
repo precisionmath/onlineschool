@@ -740,3 +740,47 @@
     margin-top: 1.5rem;
   }
 }
+
+/* ---------- Built for every learner ---------- */
+.learners-grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.learner-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid #f5ede4;
+}
+.learner-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #ffedd5;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+.learner-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: #1c1917;
+  font-weight: 700;
+}
+.learner-card p {
+  margin: 0;
+  color: #57534e;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.learners-note {
+  max-width: 720px;
+  margin: 2rem auto 0;
+  text-align: center;
+  color: #78716c;
+  font-size: 0.92rem;
+}
