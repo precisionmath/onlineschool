@@ -39,10 +39,9 @@ def _parent_dashboard(request, user):
 
 
 def _student_dashboard(request, user):
-    # For now, students see lessons assigned to any child with their email.
-    # When you build proper student->child links, replace this filter.
+    # Match by the student_user link on Child (set in admin)
     lessons = (
-        Lesson.objects.filter(student__parent__email=user.email)
+        Lesson.objects.filter(student__student_user=user)
         .select_related("teacher", "student")
         .order_by("start_time")
     )

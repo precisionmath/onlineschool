@@ -9,6 +9,15 @@ class Child(models.Model):
         related_name="children",
         limit_choices_to={"role": "parent"},
     )
+    student_user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="child_profile",
+        limit_choices_to={"role": "student"},
+        help_text="Optional login account for the student. Create a User with role=student and link it here.",
+    )
     first_name = models.CharField(max_length=80)
     last_name = models.CharField(max_length=80, blank=True)
     year_group = models.CharField(
