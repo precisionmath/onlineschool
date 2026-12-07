@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == "create" %}New lesson{% else %}Edit lesson{% endif %} — Precision{% endblock %}
+
+{% block content %}
+
+<section class="inner-hero">
+  <span class="eyebrow">{% if mode == "create" %}New lesson{% else %}Edit lesson{% endif %}</span>
+  <h1>{% if mode == "create" %}Schedule a lesson{% else %}{{ lesson.subject }} — {{ lesson.start_time|date:"j M Y" }}{% endif %}</h1>
+  <p>{% if mode == "create" %}Create a lesson for one of your students.{% else %}Update the details, or add a class summary and homework after the lesson.{% endif %}</p>
+</section>
+
+<section class="auth-page">
+  <div class="auth-card" style="max-width: 640px;">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-error" style="margin-bottom:1rem;">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="muted" style="margin:0.25rem 0 0;font-size:0.85rem;">{{ field.help_text }}</p>{% endif %}
+          {% if field.errors %}<div class="form-error">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+
+      <button class="btn btn-primary" type="submit">
+        {% if mode == "create" %}Create lesson{% else %}Save changes{% endif %}
+      </button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

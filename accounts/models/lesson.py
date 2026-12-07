@@ -29,7 +29,14 @@ class Lesson(models.Model):
         choices=Status.choices,
         default=Status.SCHEDULED,
     )
-    notes = models.TextField(blank=True)
+    class_summary = models.TextField(
+        blank=True,
+        help_text="What was covered in this lesson. Visible to the parent.",
+    )
+    homework = models.TextField(
+        blank=True,
+        help_text="Homework or tasks set for next time. Visible to the parent.",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

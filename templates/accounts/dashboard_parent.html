@@ -45,6 +45,26 @@
 </div>
 
 <div class="dash-section">
+  <h2>Recent lessons</h2>
+  {% if recent_lessons %}
+    <ul class="dash-list">
+      {% for lesson in recent_lessons %}
+        <li>
+          <a href="{% url 'accounts:lesson_detail' lesson.pk %}">
+            <strong>{{ lesson.subject }}</strong> with {{ lesson.teacher.get_full_name|default:lesson.teacher.username|default:"TBC" }}
+            — {{ lesson.start_time|date:"D j M" }}
+            ({{ lesson.student }})
+            {% if lesson.homework %}· <span class="muted">homework set</span>{% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No past lessons yet.</p>
+  {% endif %}
+</div>
+
+<div class="dash-section">
   <h2>Recent reports</h2>
   {% if recent_reports %}
     <ul class="dash-list">

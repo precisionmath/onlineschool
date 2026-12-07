@@ -28,12 +28,18 @@ def _parent_dashboard(request, user):
         .select_related("student", "teacher")
         .order_by("start_time")[:5]
     )
+    recent_lessons = (
+        Lesson.objects.filter(student__parent=user, start_time__lt=timezone.now())
+        .select_related("student", "teacher")
+        .order_by("-start_time")[:5]
+    )
     recent_reports = (
         Report.objects.filter(child__parent=user).select_related("child")[:5]
     )
     return render(request, "accounts/dashboard_parent.html", {
         "children": children,
         "upcoming_lessons": upcoming,
+        "recent_lessons": recent_lessons,
         "recent_reports": recent_reports,
     })
 
@@ -126,3 +132,52 @@ def lesson_detail(request, pk):
         "lesson": lesson,
         "past_lessons": past_lessons,
     })
+
+
+@login_required
+def lesson_create(request):
+    from ..forms import LessonCreateForm
+    from django.shortcuts import redirect
+    from django.contrib import messages
+
+    if request.user.role != "teacher" and not request.user.is_staff:
+        from django.http import Http404
+        raise Http404("Only teachers can create lessons")
+
+    if request.method == "POST":
+        form = LessonCreateForm(request.POST)
+        if form.is_valid():
+            lesson = form.save(commit=False)
+            lesson.teacher = request.user
+            lesson.save()
+            messages.success(request, "Lesson created.")
+            return redirect("accounts:dashboard")
+    else:
+        form = LessonCreateForm()
+
+    return render(request, "accounts/lesson_form.html", {"form": form, "mode": "create"})
+
+
+@login_required
+def lesson_edit(request, pk):
+    from ..models import Lesson
+    from ..forms import LessonEditForm
+    from django.shortcuts import redirect, get_object_or_404
+    from django.contrib import messages
+
+    lesson = get_object_or_404(Lesson, pk=pk)
+
+    if request.user != lesson.teacher and not request.user.is_staff:
+        from django.http import Http404
+        raise Http404("You can only edit your own lessons")
+
+    if request.method == "POST":
+        form = LessonEditForm(request.POST, instance=lesson)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Lesson updated. Summary and homework are now visible to the parent.")
+            return redirect("accounts:lesson_detail", pk=lesson.pk)
+    else:
+        form = LessonEditForm(instance=lesson)
+
+    return render(request, "accounts/lesson_form.html", {"form": form, "mode": "edit", "lesson": lesson})

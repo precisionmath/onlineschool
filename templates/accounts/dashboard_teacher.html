@@ -8,13 +8,18 @@
 {% block dash_content %}
 
 <div class="dash-section">
+  <p style="text-align:right;margin-bottom:1rem;">
+    <a class="btn btn-primary" href="{% url 'accounts:lesson_create' %}">+ Create lesson</a>
+  </p>
   <h2>Your next lessons</h2>
   {% if upcoming_lessons %}
     <ul class="dash-list">
       {% for lesson in upcoming_lessons %}
         <li>
-          <strong>{{ lesson.subject }}</strong> with {{ lesson.student }}
-          — {{ lesson.start_time|date:"D j M, H:i" }}
+          <a href="{% url 'accounts:lesson_detail' lesson.pk %}">
+            <strong>{{ lesson.subject }}</strong> with {{ lesson.student }}
+            — {{ lesson.start_time|date:"D j M, H:i" }}
+          </a>
         </li>
       {% endfor %}
     </ul>

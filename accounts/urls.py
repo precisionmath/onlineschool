@@ -6,6 +6,8 @@ from .views import (
     dashboard,
     report_detail,
     lesson_detail,
+    lesson_create,
+    lesson_edit,
 )
 
 app_name = "accounts"
@@ -17,4 +19,6 @@ urlpatterns = [
     path("dashboard/", dashboard, name="dashboard"),
     path("reports/<int:pk>/", report_detail, name="report_detail"),
     path("lessons/<int:pk>/", lesson_detail, name="lesson_detail"),
+    path("lessons/new/", lesson_create, name="lesson_create"),
+    path("lessons/<int:pk>/edit/", lesson_edit, name="lesson_edit"),
 ]

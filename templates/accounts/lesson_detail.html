@@ -28,10 +28,17 @@
     </div>
   {% endif %}
 
-  {% if lesson.notes %}
+  {% if lesson.class_summary %}
     <div class="dash-section">
-      <h2>Notes</h2>
-      <div class="report-body">{{ lesson.notes|linebreaks }}</div>
+      <h2>Class summary</h2>
+      <div class="report-body">{{ lesson.class_summary|linebreaks }}</div>
+    </div>
+  {% endif %}
+
+  {% if lesson.homework %}
+    <div class="dash-section">
+      <h2>Homework</h2>
+      <div class="report-body">{{ lesson.homework|linebreaks }}</div>
     </div>
   {% endif %}
 
@@ -52,6 +59,9 @@
   {% endif %}
 
   <div class="dash-section">
+    {% if user == lesson.teacher %}
+      <a class="btn btn-primary" href="{% url 'accounts:lesson_edit' lesson.pk %}">Edit lesson / add summary</a>
+    {% endif %}
     <a class="btn btn-secondary" href="{% url 'accounts:dashboard' %}">Back to dashboard</a>
   </div>
 </section>
