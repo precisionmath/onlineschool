@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from .models import User, Profile, Child, Lesson, Report
@@ -50,8 +51,21 @@ class LessonInline(admin.TabularInline):
 ChildAdmin.inlines = [LessonInline]
 
 
+class LessonAdminForm(forms.ModelForm):
+    class Meta:
+        model = Lesson
+        fields = "__all__"
+        widgets = {
+            "start_time": forms.DateTimeInput(
+                attrs={"type": "datetime-local"},
+                format="%Y-%m-%dT%H:%M",
+            ),
+        }
+
+
 @admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin):
+    form = LessonAdminForm
     list_display = ("subject", "student", "teacher", "start_time", "status")
     list_filter = ("status", "subject", "start_time")
     search_fields = ("subject", "student__first_name", "teacher__username")
