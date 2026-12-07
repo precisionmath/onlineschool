@@ -563,3 +563,42 @@ body:not(.page-home) .topnav { border-bottom: 1px solid #292524; }
     text-align: center;
   }
 }
+
+/* Report summary and lesson notes body */
+.report-body {
+  background: #fff;
+  border: 1px solid #f5ede4;
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: #292524;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+.report-body p {
+  margin: 0 0 1rem;
+}
+.report-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Dashboard list links */
+.dash-list a {
+  color: #1c1917;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+}
+.dash-list a:hover {
+  color: #ea580c;
+}
+.dash-list a .muted {
+  color: #78716c;
+}
+.timetable-what a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+.timetable-what a:hover strong {
+  color: #ea580c;
+}

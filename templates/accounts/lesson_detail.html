@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson.subject }} — {{ lesson.start_time|date:"j M" }} — Precision{% endblock %}
+
+{% block content %}
+
+<section class="inner-hero">
+  <span class="eyebrow">Lesson</span>
+  <h1>{{ lesson.subject }}</h1>
+  <p>{{ lesson.start_time|date:"l j F Y, H:i" }} · {{ lesson.duration_minutes }} minutes</p>
+</section>
+
+<section class="dashboard-wrap">
+
+  <div class="dash-section">
+    <h2>Lesson details</h2>
+    <ul class="dash-list">
+      <li><strong>Student:</strong> {{ lesson.student }}</li>
+      <li><strong>Teacher:</strong> {{ lesson.teacher.get_full_name|default:lesson.teacher.username }}</li>
+      <li><strong>Status:</strong> {{ lesson.get_status_display }}</li>
+    </ul>
+  </div>
+
+  {% if lesson.zoom_link %}
+    <div class="dash-section">
+      <h2>Join the lesson</h2>
+      <p><a class="btn btn-primary" href="{{ lesson.zoom_link }}" target="_blank" rel="noopener">Open Zoom</a></p>
+    </div>
+  {% endif %}
+
+  {% if lesson.notes %}
+    <div class="dash-section">
+      <h2>Notes</h2>
+      <div class="report-body">{{ lesson.notes|linebreaks }}</div>
+    </div>
+  {% endif %}
+
+  {% if past_lessons %}
+    <div class="dash-section">
+      <h2>Past lessons with {{ lesson.student }}</h2>
+      <ul class="dash-list">
+        {% for past in past_lessons %}
+          <li>
+            <a href="{% url 'accounts:lesson_detail' past.pk %}">
+              {{ past.start_time|date:"D j M Y" }} — {{ past.subject }}
+            </a>
+            <span class="muted">with {{ past.teacher.get_full_name|default:past.teacher.username }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="dash-section">
+    <a class="btn btn-secondary" href="{% url 'accounts:dashboard' %}">Back to dashboard</a>
+  </div>
+</section>
+
+{% endblock %}

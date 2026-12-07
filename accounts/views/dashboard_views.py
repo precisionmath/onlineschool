@@ -82,3 +82,47 @@ def _admin_dashboard(request, user):
         "total_children": Child.objects.count(),
         "total_lessons": Lesson.objects.count(),
     })
+
+from django.shortcuts import get_object_or_404
+
+
+@login_required
+def report_detail(request, pk):
+    from ..models import Report
+    report = get_object_or_404(
+        Report.objects.select_related("child"),
+        pk=pk,
+    )
+    # Authorization: only the parent of the child, or the child's student user, can view
+    is_parent = report.child.parent == request.user
+    is_student = report.child.student_user == request.user
+    if not (is_parent or is_student or request.user.is_staff):
+        from django.http import Http404
+        raise Http404("Report not found")
+    return render(request, "accounts/report_detail.html", {"report": report})
+
+
+@login_required
+def lesson_detail(request, pk):
+    from ..models import Lesson
+    from django.utils import timezone
+    lesson = get_object_or_404(
+        Lesson.objects.select_related("student", "teacher"),
+        pk=pk,
+    )
+    is_parent = lesson.student.parent == request.user
+    is_student = lesson.student.student_user == request.user
+    is_teacher = lesson.teacher == request.user
+    if not (is_parent or is_student or is_teacher or request.user.is_staff):
+        from django.http import Http404
+        raise Http404("Lesson not found")
+
+    past_lessons = (
+        Lesson.objects.filter(student=lesson.student, start_time__lt=timezone.now())
+        .select_related("teacher")
+        .order_by("-start_time")[:10]
+    )
+    return render(request, "accounts/lesson_detail.html", {
+        "lesson": lesson,
+        "past_lessons": past_lessons,
+    })

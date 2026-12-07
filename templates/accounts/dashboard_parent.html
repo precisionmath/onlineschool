@@ -31,9 +31,11 @@
     <ul class="dash-list">
       {% for lesson in upcoming_lessons %}
         <li>
-          <strong>{{ lesson.subject }}</strong> with {{ lesson.teacher.get_full_name|default:lesson.teacher.username|default:"TBC" }}
-          — {{ lesson.start_time|date:"D j M, H:i" }}
-          ({{ lesson.student }})
+          <a href="{% url 'accounts:lesson_detail' lesson.pk %}">
+            <strong>{{ lesson.subject }}</strong> with {{ lesson.teacher.get_full_name|default:lesson.teacher.username|default:"TBC" }}
+            — {{ lesson.start_time|date:"D j M, H:i" }}
+            ({{ lesson.student }})
+          </a>
         </li>
       {% endfor %}
     </ul>
@@ -48,8 +50,10 @@
     <ul class="dash-list">
       {% for report in recent_reports %}
         <li>
-          <strong>{{ report.child }}</strong> — {{ report.subject }} ({{ report.term }})
-          {% if report.grade %}· Grade {{ report.grade }}{% endif %}
+          <a href="{% url 'accounts:report_detail' report.pk %}">
+            <strong>{{ report.child }}</strong> — {{ report.subject }} ({{ report.term }})
+            {% if report.grade %}· Grade {{ report.grade }}{% endif %}
+          </a>
         </li>
       {% endfor %}
     </ul>

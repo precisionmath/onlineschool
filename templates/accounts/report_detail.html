@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Report — {{ report.subject }} — Precision{% endblock %}
+
+{% block content %}
+
+<section class="inner-hero">
+  <span class="eyebrow">Report</span>
+  <h1>{{ report.subject }} — {{ report.term }}</h1>
+  <p>{{ report.child }}{% if report.grade %} · Grade {{ report.grade }}{% endif %}</p>
+</section>
+
+<section class="dashboard-wrap">
+  <div class="dash-section">
+    <h2>Teacher's summary</h2>
+    <div class="report-body">
+      {{ report.summary|linebreaks }}
+    </div>
+  </div>
+
+  <div class="dash-section">
+    <p class="muted">Reported on {{ report.created_at|date:"j M Y" }}</p>
+    <a class="btn btn-secondary" href="{% url 'accounts:dashboard' %}">Back to dashboard</a>
+  </div>
+</section>
+
+{% endblock %}

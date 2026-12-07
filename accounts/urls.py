@@ -1,5 +1,12 @@
 from django.urls import path
-from .views import RoleBasedLoginView, logout_view, register_view, dashboard
+from .views import (
+    RoleBasedLoginView,
+    logout_view,
+    register_view,
+    dashboard,
+    report_detail,
+    lesson_detail,
+)
 
 app_name = "accounts"
 
@@ -8,4 +15,6 @@ urlpatterns = [
     path("logout/", logout_view, name="logout"),
     path("register/", register_view, name="register"),
     path("dashboard/", dashboard, name="dashboard"),
+    path("reports/<int:pk>/", report_detail, name="report_detail"),
+    path("lessons/<int:pk>/", lesson_detail, name="lesson_detail"),
 ]

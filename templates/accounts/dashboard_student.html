@@ -18,8 +18,10 @@
             <span>{{ lesson.start_time|date:"H:i" }}</span>
           </div>
           <div class="timetable-what">
-            <strong>{{ lesson.subject }}</strong>
-            <span class="muted">with {{ lesson.teacher.get_full_name|default:lesson.teacher.username|default:"TBC" }}</span>
+            <a href="{% url 'accounts:lesson_detail' lesson.pk %}">
+              <strong>{{ lesson.subject }}</strong>
+              <span class="muted">with {{ lesson.teacher.get_full_name|default:lesson.teacher.username|default:"TBC" }}</span>
+            </a>
           </div>
           <div class="timetable-cta">
             {% if lesson.zoom_link %}
