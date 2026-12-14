@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Poisson calculator — Precision Online School{% endblock %}
+
+{% block content %}
+<section class="inner-hero">
+  <span class="eyebrow">Tool</span>
+  <h1>Poisson distribution</h1>
+  <p>X ~ Poisson(λ). Mean number of occurrences per interval.</p>
+</section>
+
+<section class="section calc-wrap">
+  <form method="post" class="calc-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div class="form-error">{{ field.errors }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <button class="btn btn-primary" type="submit">Calculate</button>
+  </form>
+
+  {% if result is not None %}
+  <section class="calc-result">
+    <div class="calc-answer">
+      <span class="calc-answer-label">Answer</span>
+      <span class="calc-answer-value">{{ result|floatformat:4 }}</span>
+    </div>
+    <div class="calc-chart"><canvas id="calc-chart" width="800" height="320"></canvas></div>
+    <div class="calc-steps">
+      <h2>Step-by-step working</h2>
+      <ol class="steps-list">
+        {% for step in steps %}
+          <li><strong>{{ step.title }}.</strong> <span>{{ step.detail }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+  {% endif %}
+</section>
+
+{% if chart %}
+{{ chart|json_script:"chart-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  const chartData = JSON.parse(document.getElementById('chart-data').textContent);
+  new Chart(document.getElementById('calc-chart'), {
+    type: 'bar',
+    data: {
+      labels: chartData.labels,
+      datasets: [{
+        label: 'P(X = k)',
+        data: chartData.values,
+        backgroundColor: chartData.highlight.map(h => h ? '#ea580c' : '#e7e5e4'),
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+</script>
+{% endif %}
+{% endblock %}

@@ -602,3 +602,61 @@ body:not(.page-home) .topnav { border-bottom: 1px solid #292524; }
 .timetable-what a:hover strong {
   color: #ea580c;
 }
+
+/* ---------- Calculator pages ---------- */
+.calc-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.calc-form {
+  background: #fff;
+  border: 1px solid #f5ede4;
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+}
+.calc-form .btn { width: 100%; }
+.calc-result { display: flex; flex-direction: column; gap: 1.5rem; }
+.calc-answer {
+  background: #ffedd5;
+  border: 1px solid #fdba74;
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+}
+.calc-answer-label {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a3412;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.calc-answer-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #c2410c;
+  letter-spacing: -0.02em;
+}
+.calc-chart {
+  background: #fff;
+  border: 1px solid #f5ede4;
+  border-radius: 14px;
+  padding: 1rem;
+}
+.calc-steps {
+  background: #fff;
+  border: 1px solid #f5ede4;
+  border-radius: 14px;
+  padding: 1.75rem;
+}
+.calc-steps h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  color: #1c1917;
+  font-weight: 800;
+}
+.steps-list { margin: 0; padding-left: 1.25rem; color: #44403c; }
+.steps-list li { margin-bottom: 0.85rem; line-height: 1.55; }
+.steps-list strong { color: #1c1917; }

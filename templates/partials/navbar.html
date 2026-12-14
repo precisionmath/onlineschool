@@ -23,6 +23,7 @@
 
     <ul class="topnav-links" id="topnav-menu">
       <li><a href="{% url 'core:home' %}">Home</a></li>
+      <li><a href="{% url 'tools:index' %}">Tools</a></li>
       <li><a href="{% url 'core:about' %}">About</a></li>
       {% if user.is_authenticated %}
         <li><a href="{% url 'accounts:dashboard' %}">Dashboard</a></li>

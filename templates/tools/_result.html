@@ -1,0 +1,26 @@
+{% if result is not None %}
+<section class="calc-result">
+  <div class="calc-answer">
+    <span class="calc-answer-label">Answer</span>
+    <span class="calc-answer-value">{{ result|floatformat:4 }}</span>
+  </div>
+
+  {% if chart %}
+    <div class="calc-chart">
+      <canvas id="calc-chart" width="800" height="320"></canvas>
+    </div>
+  {% endif %}
+
+  <div class="calc-steps">
+    <h2>Step-by-step working</h2>
+    <ol class="steps-list">
+      {% for step in steps %}
+        <li>
+          <strong>{{ step.title }}.</strong>
+          <span>{{ step.detail }}</span>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

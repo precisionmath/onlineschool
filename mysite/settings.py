@@ -49,6 +49,7 @@ INSTALLED_APPS = [
      "core",
     "accounts",
     "enquiries",
+    "tools",
 ]
 
 MIDDLEWARE = [
@@ -160,6 +161,10 @@ MAILERS = {
     },
 }
 AUTH_USER_MODEL = "accounts.User"
+
+# Google Analytics 4 Measurement ID (G-XXXXXXXXXX)
+GOOGLE_ANALYTICS_MEASUREMENT_ID = os.environ.get("GOOGLE_ANALYTICS_ID", "")
+
 
 
 LOGGING = {

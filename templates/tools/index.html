@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Probability calculators — Precision Online School{% endblock %}
+
+{% block content %}
+<section class="inner-hero">
+  <span class="eyebrow">Free tools</span>
+  <h1>Probability calculators</h1>
+  <p>Step-by-step working for the distributions you meet at IGCSE, A Level and IB — with a chart so you can see the shape.</p>
+</section>
+
+<section class="section">
+  <div class="grid">
+    <article class="card">
+      <h3><a href="{% url 'tools:binomial' %}">Binomial distribution</a></h3>
+      <p>n trials, probability p of success. Find P(X = k), P(X ≤ k), P(X ≥ k), or P(k₁ ≤ X ≤ k₂).</p>
+      <p><a class="btn btn-primary" href="{% url 'tools:binomial' %}">Open calculator</a></p>
+    </article>
+    <article class="card">
+      <h3><a href="{% url 'tools:geometric' %}">Geometric distribution</a></h3>
+      <p>Number of trials until the first success, with success probability p.</p>
+      <p><a class="btn btn-primary" href="{% url 'tools:geometric' %}">Open calculator</a></p>
+    </article>
+    <article class="card">
+      <h3><a href="{% url 'tools:poisson' %}">Poisson distribution</a></h3>
+      <p>Mean rate λ events per interval. Exact, cumulative, or between values.</p>
+      <p><a class="btn btn-primary" href="{% url 'tools:poisson' %}">Open calculator</a></p>
+    </article>
+    <article class="card">
+      <h3><a href="{% url 'tools:normal' %}">Normal distribution</a></h3>
+      <p>X ~ N(μ, σ²). Find probabilities from a and b, or a range.</p>
+      <p><a class="btn btn-primary" href="{% url 'tools:normal' %}">Open calculator</a></p>
+    </article>
+  </div>
+</section>
+{% endblock %}
