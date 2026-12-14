@@ -96,6 +96,53 @@ def binomial_calc(n, p, k, mode):
             "detail": f"P(X ≥ {k}) = 1 − {_fmt(stats.binom.cdf(k-1, n, p))} = {_fmt(result)}",
         })
 
+    elif mode == "lt":
+        # P(X < k) = P(X ≤ k-1)
+        if k == 0:
+            result = 0.0
+            steps.append({
+                "title": "Write the formula",
+                "detail": "P(X < 0) = 0 — X cannot be negative.",
+            })
+        else:
+            result = stats.binom.cdf(k - 1, n, p)
+            steps.append({
+                "title": "Rewrite the strict inequality",
+                "detail": f"P(X < {k}) = P(X ≤ {k-1}) because X is an integer.",
+            })
+            steps.append({
+                "title": "Write the formula",
+                "detail": f"P(X ≤ {k-1}) = Σ P(X = i) for i = 0 to {k-1}",
+            })
+            if k - 1 <= 8:
+                terms = [f"P(X={i}) = {_fmt(stats.binom.pmf(i, n, p))}" for i in range(k)]
+                steps.append({"title": "Sum the individual probabilities", "detail": "  |  ".join(terms)})
+            else:
+                steps.append({
+                    "title": "Sum the individual probabilities",
+                    "detail": f"P(X ≤ {k-1}) = P(X=0) + P(X=1) + … + P(X={k-1})",
+                })
+            steps.append({
+                "title": "Total",
+                "detail": f"P(X < {k}) = P(X ≤ {k-1}) = {_fmt(result)}",
+            })
+
+    elif mode == "gt":
+        # P(X > k) = 1 - P(X ≤ k)
+        result = 1 - stats.binom.cdf(k, n, p)
+        steps.append({
+            "title": "Rewrite the strict inequality",
+            "detail": f"P(X > {k}) = 1 − P(X ≤ {k}) because X is an integer.",
+        })
+        steps.append({
+            "title": "Calculate the complement",
+            "detail": f"P(X ≤ {k}) = {_fmt(stats.binom.cdf(k, n, p))}",
+        })
+        steps.append({
+            "title": "Subtract from 1",
+            "detail": f"P(X > {k}) = 1 − {_fmt(stats.binom.cdf(k, n, p))} = {_fmt(result)}",
+        })
+
     elif mode == "between":
         k1, k2 = k
         result = stats.binom.cdf(k2, n, p) - stats.binom.cdf(k1 - 1, n, p)
@@ -119,8 +166,12 @@ def binomial_calc(n, p, k, mode):
         highlight = [i == k for i in chart_xs]
     elif mode == "le":
         highlight = [i <= k for i in chart_xs]
+    elif mode == "lt":
+        highlight = [i < k for i in chart_xs]
     elif mode == "ge":
         highlight = [i >= k for i in chart_xs]
+    elif mode == "gt":
+        highlight = [i > k for i in chart_xs]
     else:  # between
         highlight = [k1 <= i <= k2 for i in chart_xs]
 

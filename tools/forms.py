@@ -5,7 +5,14 @@ class BinomialForm(forms.Form):
     n = forms.IntegerField(min_value=1, max_value=500, label="n — number of trials")
     p = forms.FloatField(min_value=0, max_value=1, label="p — probability of success (0 to 1)")
     mode = forms.ChoiceField(
-        choices=[("eq", "Exactly (X = k)"), ("le", "At most (X ≤ k)"), ("ge", "At least (X ≥ k)"), ("between", "Between k₁ and k₂")],
+        choices=[
+            ("eq", "Exactly (X = k)"),
+            ("le", "At most (X ≤ k)"),
+            ("lt", "Fewer than (X < k)"),
+            ("ge", "At least (X ≥ k)"),
+            ("gt", "More than (X > k)"),
+            ("between", "Between k₁ and k₂"),
+        ],
         label="What do you want to find?",
     )
     k = forms.IntegerField(min_value=0, required=False, label="k — number of successes")
